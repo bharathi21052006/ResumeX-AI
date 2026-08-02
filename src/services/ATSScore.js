@@ -1,148 +1,153 @@
-export async function generateATSScore(data) {
+export async function generateATSScore(data = {}) {
+
   let score = 0;
 
   const strengths = [];
   const improvements = [];
 
-  // ==========================
-  // Personal Information
-  // ==========================
 
-  if (data.fullName?.trim()) {
+  // Personal Info
+
+  if (data.fullName) {
     score += 5;
     strengths.push("Professional name added.");
   } else {
     improvements.push("Add your full name.");
   }
 
-  if (data.email?.trim()) {
+
+  if (data.email) {
     score += 5;
     strengths.push("Email address provided.");
   } else {
-    improvements.push("Add an email address.");
+    improvements.push("Add email address.");
   }
 
-  if (data.phone?.trim()) {
+
+  if (data.phone) {
     score += 5;
     strengths.push("Phone number included.");
   } else {
-    improvements.push("Add a phone number.");
+    improvements.push("Add phone number.");
   }
 
-  if (data.location?.trim()) {
+
+  if (data.location) {
     score += 5;
     strengths.push("Location mentioned.");
   } else {
-    improvements.push("Add your location.");
+    improvements.push("Add location.");
   }
 
-  // ==========================
-  // Career Objective
-  // ==========================
 
-  if (data.objective?.trim() && data.objective.trim().length > 30) {
+
+  // Objective
+
+  if (data.objective && data.objective.length > 30) {
     score += 10;
-    strengths.push("Strong career objective.");
+    strengths.push("Career objective added.");
   } else {
-    improvements.push("Write a better career objective.");
+    improvements.push("Improve career objective.");
   }
 
-  // ==========================
+
+
   // Education
-  // ==========================
 
-  if (
-    data.education?.degree?.trim() &&
-    data.education?.college?.trim() &&
-    data.education?.university?.trim()
-  ) {
+  if (data.education) {
     score += 20;
-    strengths.push("Education details are complete.");
+    strengths.push("Education details added.");
   } else {
-    improvements.push("Complete your education details.");
+    improvements.push("Add education details.");
   }
 
-  // ==========================
+
+
   // Skills
-  // ==========================
 
-  if (data.skills?.trim() && data.skills.trim().length > 10) {
+  if (
+    Array.isArray(data.skills) &&
+    data.skills.length > 0
+  ) {
+
     score += 15;
-    strengths.push("Relevant technical skills added.");
+    strengths.push("Skills added.");
+
   } else {
-    improvements.push("Add more technical skills.");
+
+    improvements.push("Add skills.");
+
   }
 
-  // ==========================
+
+
   // Experience
-  // ==========================
 
-  if (
-    data.experience?.company?.trim() ||
-    data.experience?.role?.trim() ||
-    data.experience?.description?.trim()
-  ) {
+  if (data.experience) {
+
     score += 15;
-    strengths.push("Experience section available.");
+    strengths.push("Experience added.");
+
   } else {
-    improvements.push("Add work experience or internship.");
+
+    improvements.push("Add experience.");
+
   }
 
-  // ==========================
-  // Projects
-  // ==========================
 
-  if (
-    data.project?.title?.trim() &&
-    data.project?.description?.trim()
-  ) {
+
+  // Project
+
+  if (data.project) {
+
     score += 15;
-    strengths.push("Project section looks good.");
+    strengths.push("Project added.");
+
   } else {
-    improvements.push("Add a project with description.");
+
+    improvements.push("Add project.");
+
   }
 
-  // ==========================
+
+
   // Certifications
-  // ==========================
 
-  if (data.certifications?.trim()) {
+  if (
+    Array.isArray(data.certifications) &&
+    data.certifications.length > 0
+  ) {
+
     score += 5;
-    strengths.push("Certifications included.");
-  } else {
-    improvements.push("Add certifications.");
+    strengths.push("Certifications added.");
+
   }
 
-  // ==========================
-  // Languages
-  // ==========================
 
-  if (data.languages?.trim()) {
+
+  // Languages
+
+  if (
+    Array.isArray(data.languages) &&
+    data.languages.length > 0
+  ) {
+
     score += 5;
     strengths.push("Languages added.");
-  } else {
-    improvements.push("Mention languages known.");
+
   }
 
-  // ==========================
-  // Final Score
-  // ==========================
 
-  if (score > 100) score = 100;
 
-  if (score >= 90) {
-    strengths.push("Excellent ATS-friendly resume.");
-  } else if (score >= 75) {
-    strengths.push("Good resume with minor improvements needed.");
-  } else if (score >= 60) {
-    improvements.push("Improve resume sections to increase ATS score.");
-  } else {
-    improvements.push("Complete all resume sections for a better ATS score.");
+  if (score > 100) {
+    score = 100;
   }
+
 
   return {
     score,
     strengths,
-    improvements,
+    improvements
   };
+
 }

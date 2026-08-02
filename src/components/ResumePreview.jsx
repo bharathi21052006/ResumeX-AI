@@ -8,13 +8,9 @@ import ResumeTemplate3 from "../templates/ResumeTemplate3";
 
 function ResumePreview({ resumeData, template, theme }) {
 
-
   const resumeRef = useRef();
 
-
   const [loading, setLoading] = useState(false);
-
-
 
 
 
@@ -22,29 +18,21 @@ function ResumePreview({ resumeData, template, theme }) {
 
   const downloadPDF = async () => {
 
-
     try {
 
-
       setLoading(true);
-
-
 
       const element = resumeRef.current;
 
 
-
-      const fileName = 
+      const fileName =
         resumeData.fullName
-        ? `${resumeData.fullName}_Resume.pdf`
-        : "Resume.pdf";
-
-
+          ? `${resumeData.fullName}_Resume.pdf`
+          : "Resume.pdf";
 
 
 
       const options = {
-
 
         margin: [
           0.2,
@@ -52,7 +40,6 @@ function ResumePreview({ resumeData, template, theme }) {
           0.2,
           0.2
         ],
-
 
         filename: fileName,
 
@@ -66,41 +53,52 @@ function ResumePreview({ resumeData, template, theme }) {
         },
 
 
-
         html2canvas: {
-
 
           scale: 3,
 
-
           useCORS: true,
 
-
           logging: false,
+
+          backgroundColor: "#ffffff",
+
+
+          onclone: (clonedDoc) => {
+
+            const elements =
+              clonedDoc.querySelectorAll("*");
+
+
+            elements.forEach((el) => {
+
+              el.style.color = "#000000";
+
+              el.style.backgroundColor = "#ffffff";
+
+              el.style.borderColor = "#000000";
+
+            });
+
+
+          },
 
 
         },
 
 
-
         jsPDF: {
-
 
           unit: "mm",
 
-
           format: "a4",
 
-
           orientation: "portrait",
-
 
         },
 
 
       };
-
-
 
 
 
@@ -111,7 +109,6 @@ function ResumePreview({ resumeData, template, theme }) {
         .from(element)
 
         .save();
-
 
 
 
@@ -132,10 +129,7 @@ function ResumePreview({ resumeData, template, theme }) {
 
     }
 
-
   };
-
-
 
 
 
@@ -147,9 +141,7 @@ function ResumePreview({ resumeData, template, theme }) {
   const renderTemplate = () => {
 
 
-
-    switch(template){
-
+    switch(template) {
 
 
       case "1":
@@ -165,8 +157,6 @@ function ResumePreview({ resumeData, template, theme }) {
           />
 
         );
-
-
 
 
 
@@ -186,9 +176,6 @@ function ResumePreview({ resumeData, template, theme }) {
 
 
 
-
-
-
       case "3":
 
         return (
@@ -205,10 +192,7 @@ function ResumePreview({ resumeData, template, theme }) {
 
 
 
-
-
       default:
-
 
         return (
 
@@ -223,13 +207,9 @@ function ResumePreview({ resumeData, template, theme }) {
         );
 
 
-
     }
 
-
-
   };
-
 
 
 
@@ -239,38 +219,44 @@ function ResumePreview({ resumeData, template, theme }) {
   return (
 
 
-    <div className="
-      bg-white
-      rounded-xl
-      shadow-lg
-      p-6
-    ">
+    <div
+
+      className="
+        bg-white
+        rounded-xl
+        shadow-lg
+        p-6
+      "
+
+    >
 
 
 
-      {/* Header */}
+      <div
 
-      <div className="
-        flex
-        justify-between
-        items-center
-        mb-5
-      ">
+        className="
+          flex
+          justify-between
+          items-center
+          mb-5
+        "
+
+      >
 
 
+        <h2
 
-        <h2 className="
-          text-2xl
-          font-bold
-          text-blue-700
-        ">
+          className="
+            text-2xl
+            font-bold
+            text-blue-700
+          "
+
+        >
 
           Resume Preview
 
         </h2>
-
-
-
 
 
 
@@ -304,7 +290,6 @@ function ResumePreview({ resumeData, template, theme }) {
 
         >
 
-
           {
             loading
             ?
@@ -314,9 +299,7 @@ function ResumePreview({ resumeData, template, theme }) {
           }
 
 
-
         </button>
-
 
 
       </div>
@@ -325,30 +308,43 @@ function ResumePreview({ resumeData, template, theme }) {
 
 
 
-
-
-
-
       {/* Resume Container */}
-
 
       <div
 
+
         ref={resumeRef}
 
+
+        id="resume-preview"
+
+
+        style={{
+
+          backgroundColor: "#ffffff",
+
+          color: "#000000"
+
+        }}
+
+
         className="
-          bg-white
+
           border
+
           rounded-lg
+
           p-6
+
           min-h-[1000px]
+
         "
+
 
       >
 
 
         {renderTemplate()}
-
 
 
       </div>
@@ -358,8 +354,8 @@ function ResumePreview({ resumeData, template, theme }) {
     </div>
 
 
-
   );
+
 
 }
 
