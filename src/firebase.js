@@ -3,7 +3,7 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDeUETkIrKQlioEDS7_iIpYIhg_IEdw2XY",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "resumex-ai-a9134.firebaseapp.com",
   projectId: "resumex-ai-a9134",
   storageBucket: "resumex-ai-a9134.firebasestorage.app",
